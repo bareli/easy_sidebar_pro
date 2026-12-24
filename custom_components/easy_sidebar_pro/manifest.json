@@ -1,6 +1,7 @@
 {
   "domain": "easy_sidebar_pro",
   "name": "Easy Sidebar Pro",
+  "categories": ["productivity_information"],
   "codeowners": ["@bareli"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "websocket_api"],

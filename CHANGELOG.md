@@ -3,6 +3,7 @@
 ## v0.9.1 (2026-12-25)
 
 - Maintenance release, no change in how the sidebar works: the automatic tests now install with Home Assistant's own package versions, so a new release of an unrelated package no longer breaks them.
+- The integration now declares a category (Productivity & information) for the Home Assistant catalog.
 
 ## v0.9.0 (2026-11-15)
 
