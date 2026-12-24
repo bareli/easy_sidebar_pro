@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.1 (2026-12-25)
+
+- Maintenance release, no change in how the sidebar works: the automatic tests now install with Home Assistant's own package versions, so a new release of an unrelated package no longer breaks them.
+
 ## v0.9.0 (2026-11-15)
 
 - **Lock editing for a user** (admin, editor footer): stop a specific user from customising their own sidebar while they keep using it. They keep their current layout (if they have one); they just cannot open the editor. Takes effect on their open tab right away (GH-68, requested by @philpeeps).
