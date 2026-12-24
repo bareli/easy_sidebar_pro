@@ -38,12 +38,9 @@ jobs:
       - name: Install
         run: |
           pip install -r requirements_test.txt
-          python - <<'PY' > frontend_req.txt
-          import json, os, homeassistant
-          m = os.path.join(os.path.dirname(homeassistant.__file__), "components", "frontend", "manifest.json")
-          print(next(r for r in json.load(open(m))["requirements"] if r.startswith("home-assistant-frontend")))
-          PY
-          pip install -r frontend_req.txt
+          # Home Assistant's own pins: without them pip takes the newest transitive packages (habluetooth 10 broke the fixtures).
+          constraints=$(python -c "import pathlib, homeassistant; print(pathlib.Path(homeassistant.__file__).with_name('package_constraints.txt'))")
+          pip install -r requirements_test.txt home-assistant-frontend -c "$constraints"
       - name: Pytest
         run: pytest -q
 
